@@ -18,7 +18,7 @@ type UserRow = z.infer<typeof staffUserSchema>;
 
 export const userRoutes: FastifyPluginAsyncZod<RouteDeps> = async (app, { db, guards }) => {
   app.get(
-    '/',
+    '',
     {
       preHandler: guards.requireRole('admin', 'dispatcher'),
       schema: {
@@ -40,7 +40,7 @@ export const userRoutes: FastifyPluginAsyncZod<RouteDeps> = async (app, { db, gu
   );
 
   app.post(
-    '/',
+    '',
     {
       preHandler: guards.requireRole('admin'),
       schema: {

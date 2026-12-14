@@ -49,7 +49,7 @@ export const customerRoutes: FastifyPluginAsyncZod<RouteDeps> = async (app, { db
   const staffOnly = guards.requireRole('admin', 'dispatcher');
 
   app.get(
-    '/',
+    '',
     {
       preHandler: staffOnly,
       schema: {
@@ -98,7 +98,7 @@ export const customerRoutes: FastifyPluginAsyncZod<RouteDeps> = async (app, { db
   );
 
   app.post(
-    '/',
+    '',
     {
       preHandler: staffOnly,
       schema: {

@@ -15,7 +15,7 @@ const dashboardSchema = z.object({
 
 export const dashboardRoutes: FastifyPluginAsyncZod<RouteDeps> = async (app, { db, guards }) => {
   app.get(
-    '/',
+    '',
     {
       preHandler: guards.authenticate,
       schema: {

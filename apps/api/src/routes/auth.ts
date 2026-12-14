@@ -53,6 +53,8 @@ export const authRoutes: FastifyPluginAsyncZod<RouteDeps> = async (app, { config
         rateLimit: {
           max: config.loginRateLimitMax,
           timeWindow: '1 minute',
+          // Run after body parsing so the key can include the submitted email.
+          hook: 'preHandler',
           // Limit per client IP *and* account, so one attacker cannot lock out everybody.
           keyGenerator: (request) => {
             const email = (request.body as { email?: unknown } | undefined)?.email;
