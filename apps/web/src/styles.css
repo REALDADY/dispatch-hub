@@ -346,6 +346,11 @@ textarea {
   width: 100%;
 }
 
+input,
+select {
+  height: 2.5rem;
+}
+
 textarea {
   resize: vertical;
 }
