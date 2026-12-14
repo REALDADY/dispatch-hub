@@ -117,6 +117,10 @@ export async function seed(db: Db): Promise<boolean> {
 // Run directly: `npm run seed`
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const config = loadConfig();
+  if (config.env === 'production' && process.env.SEED_DEMO_DATA !== 'true') {
+    console.log('Skipping demo seed (set SEED_DEMO_DATA=true to load demo data in production).');
+    process.exit(0);
+  }
   const db = createPool(config.databaseUrl, config.databaseSsl);
   try {
     await migrate(db);
