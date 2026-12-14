@@ -18,7 +18,11 @@ import type { Config } from './config.js';
 import type { Db } from './db/pool.js';
 import { AppError } from './lib/errors.js';
 import { authRoutes } from './routes/auth.js';
+import { customerRoutes } from './routes/customers.js';
+import { dashboardRoutes } from './routes/dashboard.js';
 import { healthRoutes } from './routes/health.js';
+import { orderRoutes } from './routes/orders.js';
+import { userRoutes } from './routes/users.js';
 
 export type AppDeps = { config: Config; db: Db };
 
@@ -111,6 +115,10 @@ export async function buildApp({ config, db }: AppDeps) {
 
   await app.register(healthRoutes, deps);
   await app.register(authRoutes, { ...deps, prefix: '/api/auth' });
+  await app.register(userRoutes, { ...deps, prefix: '/api/users' });
+  await app.register(customerRoutes, { ...deps, prefix: '/api/customers' });
+  await app.register(orderRoutes, { ...deps, prefix: '/api/orders' });
+  await app.register(dashboardRoutes, { ...deps, prefix: '/api/dashboard' });
 
   return app;
 }
