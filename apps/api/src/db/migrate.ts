@@ -4,7 +4,10 @@ import { fileURLToPath } from 'node:url';
 import type { Db } from './pool.js';
 
 // Works from both src/db (tsx) and dist/db (compiled): migrations/ sits two levels up.
-const MIGRATIONS_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../migrations');
+const MIGRATIONS_DIR = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '../../migrations',
+);
 // Arbitrary constant so concurrent deploys never run migrations at the same time.
 const MIGRATION_LOCK_ID = 727_001;
 

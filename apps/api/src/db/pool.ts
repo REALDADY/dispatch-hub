@@ -27,3 +27,6 @@ export async function withTransaction<T>(db: Db, fn: (client: DbClient) => Promi
     client.release();
   }
 }
+
+// Return DATE columns as plain 'YYYY-MM-DD' strings instead of local-time Date objects.
+pg.types.setTypeParser(pg.types.builtins.DATE, (value) => value);
